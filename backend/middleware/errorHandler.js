@@ -1,27 +1,33 @@
 const errorHandler = (err, req, res, next) => {
     console.error('Error:', err.message);
     
-    // Handle MySQL duplicate entry error
+    // MySQL errors
     if (err.code === 'ER_DUP_ENTRY') {
         return res.status(400).json({ 
             success: false, 
-            message: 'Email already exists. Please use a different email.' 
+            message: 'Duplicate entry: This record already exists' 
         });
     }
     
-    // Handle MySQL foreign key error
     if (err.code === 'ER_NO_REFERENCED_ROW') {
         return res.status(400).json({ 
             success: false, 
-            message: 'Invalid reference: User does not exist.' 
+            message: 'Invalid reference: Related record does not exist' 
         });
     }
     
-    // Handle MySQL connection errors
-    if (err.code === 'ECONNREFUSED') {
-        return res.status(500).json({ 
+    // Multer errors
+    if (err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(400).json({ 
             success: false, 
-            message: 'Database connection failed. Please try again later.' 
+            message: 'File too large. Maximum size is 5MB' 
+        });
+    }
+    
+    if (err.message === 'Only image files are allowed') {
+        return res.status(400).json({ 
+            success: false, 
+            message: err.message 
         });
     }
     

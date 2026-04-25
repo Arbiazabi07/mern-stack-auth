@@ -2,11 +2,10 @@ const mysql = require('mysql2');
 require('dotenv').config();
 
 const pool = mysql.createPool({
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'mern_auth_db',
-    port: 3306,
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'greenroute_db',
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
@@ -14,15 +13,15 @@ const pool = mysql.createPool({
 
 const promisePool = pool.promise();
 
-// Test connection
-(async () => {
+const testConnection = async () => {
     try {
-        const conn = await promisePool.getConnection();
-        console.log('✅ MySQL Connected to mern_auth_db');
-        conn.release();
-    } catch (err) {
-        console.error('❌ MySQL Error:', err.message);
+        const connection = await promisePool.getConnection();
+        console.log('✅ MySQL Connected to greenroute_db');
+        connection.release();
+    } catch (error) {
+        console.error('❌ MySQL Error:', error.message);
     }
-})();
+};
+testConnection();
 
 module.exports = promisePool;

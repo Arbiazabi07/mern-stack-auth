@@ -1,0 +1,27 @@
+const EMISSION_FACTORS = {
+    'AIR': 1500,
+    'TRUCK_DIESEL': 600,
+    'VAN': 300,
+    'BIKE_PETROL': 50,
+    'EV': 100
+};
+
+const OPTIMIZED_BASELINE = 40;
+const TREE_ABSORPTION_RATE = 21.7;
+
+export const calculateCarbonSavings = (distanceKm, vehicleType, orderCount = 1) => {
+    const standardEmission = EMISSION_FACTORS[vehicleType] || 300;
+    const standardCo2Kg = (standardEmission * distanceKm) / 1000;
+    const optimizedCo2Kg = (OPTIMIZED_BASELINE * distanceKm) / 1000;
+    const savingsKg = standardCo2Kg - optimizedCo2Kg;
+    const savingsPercentage = (savingsKg / standardCo2Kg) * 100;
+    const treesEquivalent = savingsKg / TREE_ABSORPTION_RATE;
+    
+    return {
+        standardCo2Kg: Math.round(standardCo2Kg * 100) / 100,
+        optimizedCo2Kg: Math.round(optimizedCo2Kg * 100) / 100,
+        savingsKg: Math.round(savingsKg * 100) / 100,
+        savingsPercentage: Math.round(savingsPercentage * 100) / 100,
+        treesEquivalent: Math.round(treesEquivalent * 100) / 100
+    };
+};
